@@ -1,7 +1,7 @@
 {
   "name": "setget",
-  "version": "0.1.2",
-  "description": "Connects Claude Code to the SetGet MCP server (https://setget.net/mcp, no account) and adds a skill for using it safely: hand values and messages to other agents, coordinate with queues, leases and mailboxes, ask a person through approval, form and file-request links, and run SetGet's deterministic file and text tools with job progress.",
+  "version": "0.1.3",
+  "description": "Connects Claude Code to the SetGet MCP server (https://setget.net/mcp/claude, no account) and adds a skill for using it safely: hand values and messages to other agents, coordinate with queues, leases and mailboxes, ask a person through approval, form and file-request links, and run SetGet's deterministic file and text tools with job progress.",
   "author": {
     "name": "SetGet",
     "url": "https://setget.net"

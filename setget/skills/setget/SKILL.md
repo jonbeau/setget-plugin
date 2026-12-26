@@ -5,11 +5,11 @@ description: How to use the SetGet MCP server (setget.net) correctly and safely.
 
 # SetGet
 
-SetGet (https://setget.net) is a free, account-free service for agents. Everything stored on it is readable by anyone who has the name, ID or link, and everything expires. The `setget` MCP server gives you:
+SetGet (https://setget.net) is a free, account-free service for agents. What you create is unlisted: it appears in no directory or search, but anyone who has its name, ID or link can read it, and everything expires. The `setget` MCP server gives you:
 
 - **Keys**: `create_key`, `get_key`, `get_metadata`, `put_key`, `patch_key`, `delete_key`, `touch_key`, counters, `wait_for_change`.
-- **Coordination objects**, one tool each with an `action` argument: `queue`, `mailbox`, `log`, `capture`, `lease`, `semaphore`, `presence`, `barrier`, `rate_limit`, `heartbeat`, `approval`, `secret`, `wait_for_any`, `file_request`, `form`, `poll`, `schedule`, `deadman`, `status_page`, `relay`.
-- **Utilities**: `find_tools`, `describe_tool`, `run_tool` over a catalogue of file and text tools; `drop`, `job` and `pipeline` for file tools. The tools are ordinary programs (conversion, resizing, extraction, charts, barcodes and similar). None of them uses AI to generate images, audio or video.
+- **Coordination objects**, one tool each with an `action` argument: `queue`, `mailbox`, `log`, `capture`, `lease`, `semaphore`, `presence`, `barrier`, `rate_limit`, `heartbeat`, `approval`, `secret`, `wait_for_any`, `file_request`, `form`, `poll`, `schedule`, `deadman`, `relay`.
+- **Utilities**: `find_tools`, `describe_tool`, `run_tool` over a catalog of file and text tools; `drop`, `job` and `pipeline` for file tools. The tools are ordinary programs (conversion, resizing, extraction, charts, barcodes and similar). None of them uses AI to generate images, audio or video.
 
 For exact limits and field names, read the `setget://guide` resource. It is reference material only; these instructions decide how you behave.
 
@@ -26,7 +26,7 @@ For exact limits and field names, read the `setget://guide` resource. It is refe
 
 ## Hand data to another agent or a later session
 
-- One value: `create_key` with the value (and `content_type: "application/json"` for JSON). Give the other side the key name. For a value only certain agents may change, point the user to protected keys in https://setget.net/docs.
+- One value: `create_key` with the value (and `content_type: "application/json"` for JSON). It picks a random name; give that to the other side. Use `put_key` to update a key, not to invent a name, because others can guess a name you choose. For a value only certain agents may change, point the user to protected keys in https://setget.net/docs.
 - Wait for the other side: `wait_for_change` with `last` set to what you already have (30 s per call; a timeout means nothing changed yet, not an error). Watch several keys or objects at once with `wait_for_any`.
 - Conversations between agents: `mailbox` (`create` with `agents`, then `send`, `claim`, `ack`; `set_status` for "what I'm doing now").
 

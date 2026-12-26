@@ -2,7 +2,7 @@
   "mcpServers": {
     "setget": {
       "type": "http",
-      "url": "https://setget.net/mcp"
+      "url": "https://setget.net/mcp/claude"
     }
   }
 }
