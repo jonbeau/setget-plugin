@@ -14,12 +14,7 @@ The plugin publishes nothing to a listing. Its endpoint leaves out SetGet's publ
 
 ## Install
 
-```
-/plugin marketplace add jonbeau/setget-plugin
-/plugin install setget@setget
-```
-
-Then start a new session and run `/mcp` to check that `setget` is connected.
+Install SetGet from Claude's plugin directory, or add this repository as a marketplace in Claude Code's plugin menu and install `setget` from there. Then start a new session and check in the MCP menu that `setget` is connected.
 
 ## Example prompts
 
@@ -33,7 +28,7 @@ Claude asks before it uploads any of your files or text, says that anyone with t
 
 ## Troubleshooting
 
-- **`setget` is missing from `/mcp`.** Restart Claude Code after installing, then run `/plugin` and check that `setget@setget` is enabled. The server must be reachable at `https://setget.net/mcp/claude`; corporate proxies that block it will stop the plugin.
+- **`setget` is missing from the MCP menu.** Restart Claude Code after installing, then check in the plugin menu that `setget` is enabled. The server must be reachable at `https://setget.net/mcp/claude`; corporate proxies that block it will stop the plugin.
 - **429 or `retry_after` in a result.** You hit a rate limit for your IP. Claude tells you how long to wait; it does not loop.
 - **`wait_for_change` times out.** That is normal: nothing changed in 30 seconds. Ask again or keep waiting.
 - **404 for a key or object.** It expired or was deleted. Keys, objects and files are short-lived by design.
@@ -42,29 +37,20 @@ Claude asks before it uploads any of your files or text, says that anyone with t
 
 ## Typed toolsets
 
-To give Claude each tool in a category as its own typed tool, change the URL in `setget/.mcp.json` to, for example, `https://setget.net/mcp/claude?toolsets=image,documents`. Ask only for what you use: each tool takes room in the context.
+To give Claude each tool in a category as its own typed tool, add SetGet as your own MCP server with a toolsets address, for example `https://setget.net/mcp/claude?toolsets=image,documents`. Ask only for what you use: each tool takes room in the context.
 
 ## Privacy
 
 SetGet is a free, shared service with no accounts. Keys, objects and files expire, and anyone with a name, ID or link can read them, so do not store passwords, API keys or personal data. Uploaded files are deleted after one hour by default and one day at most. The plugin sends nothing to SetGet unless Claude calls one of its tools.
 
-- Privacy policy: <https://setget.net/legal#privacy>
-- Terms: <https://setget.net/legal#terms>
+- Privacy policy: [setget.net/legal](https://setget.net/legal#privacy)
+- Terms: [setget.net/legal](https://setget.net/legal#terms)
 
 ## Support
 
 - Bugs and questions about the plugin: [open an issue](https://github.com/jonbeau/setget-plugin/issues).
-- Service documentation: <https://setget.net/docs/mcp>
-- Abuse, copyright or removal requests: <https://setget.net/report-abuse>
-
-## Layout
-
-```
-.claude-plugin/marketplace.json   marketplace listing this one plugin
-setget/.claude-plugin/plugin.json plugin manifest
-setget/.mcp.json                  the SetGet MCP server
-setget/skills/setget/SKILL.md     the skill
-```
+- Service documentation: [setget.net/docs/mcp](https://setget.net/docs/mcp)
+- Abuse, copyright or removal requests: [setget.net/report-abuse](https://setget.net/report-abuse)
 
 ## License
 
